@@ -1,1 +1,265 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S. | AI CORE</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#00cfff;--cyan:#64efff;--dim:#47758a}
+body{
+ margin:0;background:#020509;color:#d7f8ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:
+ radial-gradient(ellipse at 50% 48%,#062333 0%,transparent 48%),
+ linear-gradient(120deg,#020509,#06101a,#020509);
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 4%;border-bottom:1px solid #087b9c55;
+ background:#030a10ee;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:24px;letter-spacing:7px;color:var(--cyan);
+ text-shadow:0 0 18px var(--blue)}
+.tag{font-size:10px;letter-spacing:3px;color:#648da0}
+.online{color:#42e9b0;font-size:10px;letter-spacing:2px}
+main{
+ max-width:1500px;margin:auto;padding:25px;
+ display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:18px;
+}
+.panel{
+ background:linear-gradient(145deg,#091722dd,#030a11ee);
+ border:1px solid #12617b66;border-radius:8px;
+ padding:20px;box-shadow:inset 0 0 30px #00608012,0 0 20px #001d2b;
+}
+h3{font-size:11px;letter-spacing:3px;color:var(--cyan);
+ border-bottom:1px solid #12516a;padding-bottom:13px}
+.label{font-size:10px;letter-spacing:2px;color:#628ca1;margin-top:20px}
+.value{font-size:23px;margin:9px 0;color:#d3f8ff}
+.bar{height:3px;background:#102b38;margin:12px 0 22px}
+.bar span{display:block;height:100%;background:var(--blue);
+ box-shadow:0 0 12px var(--blue)}
+.center{
+ text-align:center;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;min-height:570px;
+}
+.eyebrow{font-size:10px;letter-spacing:5px;color:#4ca6c1}
+.reactor{
+ width:235px;height:235px;border-radius:50%;
+ position:relative;display:grid;place-items:center;
+ margin:35px 0;
+ background:radial-gradient(circle,#b3faff 0%,#159ac0 5%,
+ #07516d 18%,#031827 48%,#020509 70%);
+ box-shadow:0 0 25px #00bfff,0 0 65px #008cff66,
+ inset 0 0 35px #00cfff;
+ animation:glow 3s infinite alternate;
+}
+.reactor:before,.reactor:after{
+ content:"";position:absolute;inset:-15px;border-radius:50%;
+ border:2px solid #21cfff99;
+ border-left-color:transparent;border-right-color:transparent;
+ animation:spin 8s linear infinite;
+}
+.reactor:after{inset:-28px;border:1px dashed #37dfff88;
+ animation:spin 18s linear infinite reverse}
+.reactor span{font-size:22px;letter-spacing:5px;
+ text-shadow:0 0 15px white}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{to{box-shadow:0 0 50px #00cfff,
+ 0 0 100px #007bff88,inset 0 0 55px #00cfff}}
+h1{font-size:29px;letter-spacing:7px;margin:0 0 10px}
+.subtitle{font-size:10px;letter-spacing:3px;color:#48c9e8}
+#speechStatus{font-size:12px;color:#79bed1;margin:20px}
+button{
+ background:#041b29;border:1px solid #00a9d6;
+ color:#aaf2ff;padding:13px 18px;margin:5px;
+ letter-spacing:2px;font-size:10px;cursor:pointer;
+}
+button:hover{background:#07506b;box-shadow:0 0 18px #00bfff}
+button:disabled{opacity:.5}
+.mic{border-radius:50%;width:55px;height:55px;font-size:19px}
+.log{font-size:11px;color:#83afc0;border-left:2px solid #0785a9;
+ padding:10px;margin:12px 0;background:#06121c}
+.clock{font-size:30px;color:#d5faff}
+footer{text-align:center;padding:25px;color:#385d70;
+ letter-spacing:3px;font-size:9px}
+@media(max-width:850px){
+ main{grid-template-columns:1fr}
+ .center{grid-row:1;min-height:490px}
+ .reactor{width:195px;height:195px}
+ header{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">J.A.R.V.I.S.</div>
+ <div class="tag">ARTIFICIAL INTELLIGENCE SYSTEM</div>
+ <div class="online">● CORE STANDBY</div>
+</header>
+
+<main>
+<section class="panel">
+ <h3>CORE DIAGNOSTICS</h3>
+ <div class="label">PROCESSOR</div>
+ <div class="value">ONLINE</div>
+ <div class="bar"><span style="width:91%"></span></div>
+ <div class="label">NETWORK</div>
+ <div class="value">CONNECTED</div>
+ <div class="bar"><span style="width:85%"></span></div>
+ <div class="label">SECURITY SYSTEM</div>
+ <div class="value">ACTIVE</div>
+ <div class="bar"><span style="width:100%"></span></div>
+ <h3>COMMAND CENTRE</h3>
+ <button onclick="command('system scan')">RUN SCAN</button>
+ <button onclick="command('status')">SYSTEM STATUS</button>
+ <button onclick="command('time')">TIME CHECK</button>
+</section>
+
+<section class="panel center">
+ <div class="eyebrow">STARK INDUSTRIES // AI DIVISION</div>
+ <div class="reactor"><span>J.A.R.V.I.S.</span></div>
+ <h1>GOOD EVENING</h1>
+ <div class="subtitle">YOUR SYSTEM IS AWAITING YOU</div>
+ <div id="speechStatus">VOICE SYSTEM STANDBY</div>
+ <button id="enable" onclick="startListening()">ENABLE VOICE</button>
+ <div class="tag">SAY "HELLO JARVIS" TO WAKE ME</div>
+</section>
+
+<section class="panel">
+ <h3>ACTIVITY MONITOR</h3>
+ <div class="log" id="log">SYSTEM INITIALISED</div>
+ <div class="log">AI CORE READY</div>
+ <div class="log">AWAITING USER</div>
+ <h3>LOCAL TIME</h3>
+ <div class="clock" id="clock">--:--:--</div>
+ <div class="label" id="date"></div>
+ <h3>AI MEMORY</h3>
+ <div class="value">STANDBY</div>
+ <div class="label">MEMORY MODULE NOT CONNECTED</div>
+</section>
+</main>
+
+<footer>J.A.R.V.I.S. // ADVANCED INTERFACE // VERSION 2.0</footer>
+
+<script>
+const statusText=document.getElementById("speechStatus");
+const log=document.getElementById("log");
+let recognition;
+let awake=false;
+let listening=false;
+
+function updateClock(){
+ const n=new Date();
+ document.getElementById("clock").textContent=
+ n.toLocaleTimeString();
+ document.getElementById("date").textContent=
+ n.toDateString().toUpperCase();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function record(message){
+ log.textContent=message.toUpperCase();
+}
+
+function speak(message){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.rate=1;
+  speechSynthesis.speak(utterance);
+ }
+}
+
+function command(text){
+ text=text.toLowerCase();
+ record("COMMAND: "+text);
+ if(text.includes("hello")||text.includes("how are you")){
+  speak("Hello. All available systems are standing by.");
+ }else if(text.includes("time")){
+  speak("The time is "+new Date().toLocaleTimeString());
+ }else if(text.includes("status")||text.includes("scan")){
+  speak("System interface is online. Voice recognition is active. External AI connection is not yet configured.");
+ }else if(text.includes("your name")){
+  speak("I am Jarvis, your personal assistant interface.");
+ }else{
+  speak("I heard your command. My advanced AI brain is not connected yet.");
+ }
+}
+
+function startListening(){
+ const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  statusText.textContent="VOICE RECOGNITION NOT SUPPORTED IN THIS BROWSER";
+  record("VOICE API UNAVAILABLE");
+  return;
+ }
+ if(listening)return;
+
+ recognition=new SpeechRecognition();
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.lang="en-US";
+
+ recognition.onstart=()=>{
+  listening=true;
+  statusText.textContent='LISTENING FOR "HELLO JARVIS"';
+  record("WAKE WORD DETECTION ACTIVE");
+  document.getElementById("enable").textContent="VOICE ENABLED";
+ };
+
+ recognition.onresult=(event)=>{
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   if(!event.results[i].isFinal)continue;
+   const words=event.results[i][0].transcript.toLowerCase().trim();
+
+   if(!awake){
+    if(words.includes("hello jarvis")||words.includes("hey jarvis")){
+     awake=true;
+     statusText.textContent="JARVIS AWAKE - SPEAK NOW";
+     record("WAKE WORD DETECTED");
+     speak("At your service. How can I help?");
+     setTimeout(()=>{
+      if(awake){
+       statusText.textContent="LISTENING FOR YOUR COMMAND";
+      }
+     },1500);
+    }
+   }else{
+    awake=false;
+    statusText.textContent='LISTENING FOR "HELLO JARVIS"';
+    command(words);
+   }
+  }
+ };
+
+ recognition.onerror=(event)=>{
+  statusText.textContent="VOICE ERROR: "+event.error;
+ };
+ recognition.onend=()=>{
+  listening=false;
+  if(document.visibilityState==="visible"){
+   setTimeout(()=>{
+    if(recognition && !listening){
+     try{recognition.start()}catch(e){}
+    }
+   },1000);
+  }
+ };
+ try{recognition.start()}
+ catch(e){statusText.textContent="PLEASE TRY ENABLE VOICE AGAIN"}
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"&&recognition&&!listening){
+  try{recognition.start()}catch(e){}
+ }
+});
+</script>
+</body>
+</html>
+
